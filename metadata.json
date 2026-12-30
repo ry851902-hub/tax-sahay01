@@ -1,0 +1,6 @@
+{
+  "name": "TAX SAHAY",
+  "description": "Independent digital house-property-tax awareness, guidance, and community survey platform for Bengaluru residents by Acharya Institute of Technology (ECE). Not an official government website.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

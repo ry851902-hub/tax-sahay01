@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "BeforeSurvey": {
+      "title": "Before-Awareness Survey Submission",
+      "description": "Baseline resident awareness survey collected before reading the TAX SAHAY guide.",
+      "type": "object",
+      "properties": {
+        "surveyType": { "type": "string", "enum": ["before"] },
+        "language": { "type": "string", "enum": ["en", "hi", "kn"] },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "clientSubmittedAt": { "type": "string", "maxLength": 40 },
+        "wardOrArea": { "type": "string", "maxLength": 100 },
+        "answers": { "type": "object" },
+        "awarenessScore": { "type": "integer" },
+        "appVersion": { "type": "string", "enum": ["1.0.0"] }
+      },
+      "required": [
+        "surveyType",
+        "language",
+        "submittedAt",
+        "clientSubmittedAt",
+        "answers",
+        "awarenessScore",
+        "appVersion"
+      ]
+    },
+    "AfterSurvey": {
+      "title": "After-Awareness Survey Submission",
+      "description": "Post-guidance resident awareness survey collected after reading the TAX SAHAY guide.",
+      "type": "object",
+      "properties": {
+        "surveyType": { "type": "string", "enum": ["after"] },
+        "language": { "type": "string", "enum": ["en", "hi", "kn"] },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "clientSubmittedAt": { "type": "string", "maxLength": 40 },
+        "wardOrArea": { "type": "string", "maxLength": 100 },
+        "answers": { "type": "object" },
+        "awarenessScore": { "type": "integer" },
+        "appVersion": { "type": "string", "enum": ["1.0.0"] }
+      },
+      "required": [
+        "surveyType",
+        "language",
+        "submittedAt",
+        "clientSubmittedAt",
+        "answers",
+        "awarenessScore",
+        "appVersion"
+      ]
+    },
+    "FeedbackEntry": {
+      "title": "Resident Feedback Submission",
+      "description": "Resident usability and clarity feedback submitted after completing the TAX SAHAY journey.",
+      "type": "object",
+      "properties": {
+        "language": { "type": "string", "enum": ["en", "hi", "kn"] },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "clientSubmittedAt": { "type": "string", "maxLength": 40 },
+        "name": { "type": "string", "maxLength": 80 },
+        "wardOrArea": { "type": "string", "maxLength": 100 },
+        "overallRating": { "type": "integer" },
+        "easeOfUnderstanding": {
+          "type": "string",
+          "enum": ["very_easy", "easy", "neutral", "difficult"]
+        },
+        "languageClarityRating": { "type": "integer" },
+        "suggestions": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "appVersion": { "type": "string", "enum": ["1.0.0"] }
+      },
+      "required": [
+        "language",
+        "submittedAt",
+        "clientSubmittedAt",
+        "overallRating",
+        "easeOfUnderstanding",
+        "languageClarityRating",
+        "suggestions",
+        "appVersion"
+      ]
+    }
+  },
+  "firestore": {
+    "/before_surveys/{docId}": {
+      "schema": { "$ref": "#/entities/BeforeSurvey" },
+      "description": "Separated baseline awareness survey responses; public validated create, admin-only read."
+    },
+    "/after_surveys/{docId}": {
+      "schema": { "$ref": "#/entities/AfterSurvey" },
+      "description": "Separated post-guidance awareness survey responses; public validated create, admin-only read."
+    },
+    "/feedback/{docId}": {
+      "schema": { "$ref": "#/entities/FeedbackEntry" },
+      "description": "Resident feedback submissions; public validated create, admin-only read."
+    }
+  }
+}
